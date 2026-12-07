@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-import fitz
 import pdfplumber
+import pypdfium2 as pdfium
 
 
 def clean_cell(value: Any) -> str:
@@ -25,41 +25,48 @@ def extract_pdf(pdf_path: Path, output_dir: Path, render_dpi: int = 150) -> Path
     image_dir.mkdir(parents=True, exist_ok=True)
 
     pages: list[dict[str, Any]] = []
-    with fitz.open(pdf_path) as document, pdfplumber.open(pdf_path) as plumber:
-        if len(document) != len(plumber.pages):
-            raise ValueError("Text and table PDF readers returned different page counts")
+    document = pdfium.PdfDocument(str(pdf_path))
+    try:
+        with pdfplumber.open(pdf_path) as plumber:
+            if len(document) != len(plumber.pages):
+                raise ValueError("Text and table PDF readers returned different page counts")
 
-        scale = render_dpi / 72
-        matrix = fitz.Matrix(scale, scale)
-        for index, page in enumerate(document):
-            page_number = index + 1
-            image_path = image_dir / f"page-{page_number:03d}.png"
-            page.get_pixmap(matrix=matrix, alpha=False).save(image_path)
+            scale = render_dpi / 72
+            for index, plumber_page in enumerate(plumber.pages):
+                page_number = index + 1
+                image_path = image_dir / f"page-{page_number:03d}.png"
+                rendered_page = document[index]
+                bitmap = rendered_page.render(scale=scale, optimize_mode="print")
+                bitmap.to_pil().save(image_path)
+                bitmap.close()
+                rendered_page.close()
 
-            tables: list[dict[str, Any]] = []
-            for table_index, rows in enumerate(plumber.pages[index].extract_tables(), start=1):
-                normalized_rows = [
-                    [clean_cell(cell) for cell in row]
-                    for row in rows
-                    if any(clean_cell(cell) for cell in row)
-                ]
-                if normalized_rows:
-                    tables.append(
-                        {
-                            "label": f"table-page-{page_number}-{table_index}",
-                            "rows": normalized_rows,
-                        }
-                    )
+                tables: list[dict[str, Any]] = []
+                for table_index, rows in enumerate(plumber_page.extract_tables(), start=1):
+                    normalized_rows = [
+                        [clean_cell(cell) for cell in row]
+                        for row in rows
+                        if any(clean_cell(cell) for cell in row)
+                    ]
+                    if normalized_rows:
+                        tables.append(
+                            {
+                                "label": f"table-page-{page_number}-{table_index}",
+                                "rows": normalized_rows,
+                            }
+                        )
 
-            pages.append(
-                {
-                    "page": page_number,
-                    "text": page.get_text("text").strip(),
-                    "tables": tables,
-                    "rendered_image": str(image_path.as_posix()),
-                    "figures": [],
-                }
-            )
+                pages.append(
+                    {
+                        "page": page_number,
+                        "text": (plumber_page.extract_text() or "").strip(),
+                        "tables": tables,
+                        "rendered_image": str(image_path.as_posix()),
+                        "figures": [],
+                    }
+                )
+    finally:
+        document.close()
 
     manifest_path = output_dir / "manifest.json"
     manifest_path.write_text(

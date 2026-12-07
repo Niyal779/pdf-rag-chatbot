@@ -2,8 +2,9 @@
 
 The first processing step uses two independent PDF readers:
 
-- **PyMuPDF** extracts page text and renders each page as a PNG preview.
-- **pdfplumber** extracts table rows and columns separately from normal text.
+- **pdfplumber** extracts page text and table rows/columns separately.
+- **pypdfium2** renders each page as a PNG preview. This avoids relying on a
+  native PDF library that may be blocked by Windows security policy.
 
 The result is `data/processed/manifest.json`. Every page keeps its PDF page
 number, text, table rows, and rendered image path. The `figures` list is
