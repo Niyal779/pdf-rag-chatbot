@@ -18,11 +18,29 @@ def clean_cell(value: Any) -> str:
     return " ".join(str(value).split())
 
 
-def extract_pdf(pdf_path: Path, output_dir: Path, render_dpi: int = 150) -> Path:
+def load_figure_descriptions(path: Path) -> dict[int, list[dict[str, Any]]]:
+    """Load committed figure descriptions keyed by PDF page number."""
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    descriptions: dict[int, list[dict[str, Any]]] = {}
+    for figure in raw.get("figures", []):
+        page = int(figure["page"])
+        descriptions.setdefault(page, []).append(figure)
+    return descriptions
+
+
+def extract_pdf(
+    pdf_path: Path,
+    output_dir: Path,
+    render_dpi: int = 150,
+    figure_descriptions_path: Path = Path("data/figure_descriptions.json"),
+) -> Path:
     """Extract searchable content and page previews into a JSON manifest."""
     output_dir.mkdir(parents=True, exist_ok=True)
     image_dir = output_dir / "pages"
     image_dir.mkdir(parents=True, exist_ok=True)
+    figures_by_page = load_figure_descriptions(figure_descriptions_path)
 
     pages: list[dict[str, Any]] = []
     document = pdfium.PdfDocument(str(pdf_path))
@@ -62,7 +80,7 @@ def extract_pdf(pdf_path: Path, output_dir: Path, render_dpi: int = 150) -> Path
                         "text": (plumber_page.extract_text() or "").strip(),
                         "tables": tables,
                         "rendered_image": str(image_path.as_posix()),
-                        "figures": [],
+                        "figures": figures_by_page.get(page_number, []),
                     }
                 )
     finally:
@@ -94,9 +112,15 @@ def parse_args() -> argparse.Namespace:
         help="Directory for the manifest and rendered page images",
     )
     parser.add_argument("--dpi", type=int, default=150, help="Rendered page resolution")
+    parser.add_argument(
+        "--figures",
+        type=Path,
+        default=Path("data/figure_descriptions.json"),
+        help="JSON file containing searchable figure descriptions",
+    )
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     arguments = parse_args()
-    print(extract_pdf(arguments.pdf, arguments.output_dir, arguments.dpi))
+    print(extract_pdf(arguments.pdf, arguments.output_dir, arguments.dpi, arguments.figures))

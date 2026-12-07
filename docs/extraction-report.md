@@ -14,7 +14,7 @@ the Python 3.12 environment.
 | Detected tables | 23 |
 | Pages containing tables | 21 |
 | Rendered page previews | 48/48 |
-| Figure descriptions | Pending |
+| Figure descriptions | 18 |
 
 ## Visual checks
 
@@ -22,8 +22,8 @@ the Python 3.12 environment.
 - PDF page 47 contains Table A.1.1, the algorithm selection guide.
 
 Both pages were rendered successfully as PNG previews. The next extraction
-step is to record figure numbers, captions, page numbers, and searchable
-descriptions so figure-only facts can be retrieved by the chatbot.
+step is to use the committed figure descriptions during chunking and retrieval
+so figure-only facts can be retrieved by the chatbot.
 
 ## Compatibility note
 

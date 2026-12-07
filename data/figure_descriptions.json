@@ -1,0 +1,130 @@
+{
+  "figures": [
+    {
+      "label": "Figure 1.5.1",
+      "page": 8,
+      "section": "1.5 A Practical Workflow",
+      "caption": "The iterative machine learning workflow.",
+      "description": "A machine-learning workflow: define the problem, collect and inspect data, engineer features, train a model, evaluate it, deploy it, then monitor and update it. The test set is used only once after tuning is complete."
+    },
+    {
+      "label": "Figure 2.2.1",
+      "page": 12,
+      "section": "2.2 Probability and Distributions",
+      "caption": "Gaussian curves with different means and spreads; contours of a two-dimensional Gaussian.",
+      "description": "The left panel compares one-dimensional Gaussian curves with different means and spreads. The right panel shows elliptical contours of a two-dimensional Gaussian; the covariance matrix controls the contour shape and orientation."
+    },
+    {
+      "label": "Figure 2.3.1",
+      "page": 13,
+      "section": "2.3 Optimisation",
+      "caption": "Gradient descent on a long, narrow valley.",
+      "description": "Gradient-descent paths on a narrow curved valley. A modest learning rate follows a smooth path toward the minimum, while an aggressive learning rate zigzags and can overshoot or diverge."
+    },
+    {
+      "label": "Figure 3.2.1",
+      "page": 16,
+      "section": "3.2 Linear Regression",
+      "caption": "A least-squares line fitted to 30 noisy observations.",
+      "description": "A straight least-squares regression line fitted to noisy observations. Dotted vertical segments show residuals, the differences between observed values and the fitted line."
+    },
+    {
+      "label": "Figure 3.3.1",
+      "page": 17,
+      "section": "3.3 Flexibility, Underfitting and Overfitting",
+      "caption": "Polynomial regression of increasing degree.",
+      "description": "Polynomial fits of increasing complexity on noisy samples. A low-degree curve underfits, a suitable degree captures the pattern, and a very high-degree curve bends sharply through individual observations and overfits. The dashed curve is the underlying true function."
+    },
+    {
+      "label": "Figure 3.4.1",
+      "page": 18,
+      "section": "3.4 Bias-Variance Trade-off",
+      "caption": "As complexity grows, bias falls and variance rises.",
+      "description": "Bias decreases as model complexity increases, variance increases, and error on new data forms a U-shaped curve. The lowest test error occurs at an intermediate complexity."
+    },
+    {
+      "label": "Figure 4.1.1",
+      "page": 21,
+      "section": "4.1 Logistic Regression",
+      "caption": "The sigmoid function and probability of class 1 predicted by logistic regression.",
+      "description": "The left panel shows the sigmoid function mapping real-valued inputs to probabilities between zero and one. The right panel shows logistic-regression class-1 probabilities across a two-dimensional feature space, with a smooth decision boundary."
+    },
+    {
+      "label": "Figure 5.2.1",
+      "page": 25,
+      "section": "5.2 Cross-Validation",
+      "caption": "Five-fold cross-validation.",
+      "description": "Five-fold cross-validation divides the examples into five folds. Each round uses one different fold for validation and the remaining four folds for training, so every example is used for validation exactly once."
+    },
+    {
+      "label": "Figure 5.3.1",
+      "page": 27,
+      "section": "5.3 Measuring Classification Performance",
+      "caption": "ROC curves for two classifiers on the same test data.",
+      "description": "ROC curves compare two classifiers by plotting true-positive rate against false-positive rate as the decision threshold changes. A curve closer to the upper-left corner indicates better discrimination than a curve near the diagonal baseline."
+    },
+    {
+      "label": "Figure 5.5.1",
+      "page": 27,
+      "section": "5.5 Neural Networks",
+      "caption": "Training and validation loss during training.",
+      "description": "Training loss continues to fall during training, while validation loss eventually stops improving and rises. The widening gap after the marked point indicates overfitting."
+    },
+    {
+      "label": "Figure 6.1.1",
+      "page": 29,
+      "section": "6.1 k-Nearest Neighbours",
+      "caption": "Decision regions of k-NN on two interleaved crescents.",
+      "description": "k-nearest-neighbours decision regions for two interleaved crescent-shaped classes. Using one neighbour creates a noisy, overfit boundary; using seventy neighbours produces a smoother but less detailed boundary."
+    },
+    {
+      "label": "Figure 7.1.1",
+      "page": 33,
+      "section": "7.1 Decision Trees",
+      "caption": "A two-level decision tree for loan approval.",
+      "description": "The root asks whether income is above 40k. If not, the tree asks whether the applicant has a guarantor: yes leads to Approve and no to Reject. If income is above 40k, it asks whether debt ratio is above 0.45: yes leads to Reject and no to Approve."
+    },
+    {
+      "label": "Figure 7.1.2",
+      "page": 34,
+      "section": "7.1 Decision Trees",
+      "caption": "Three impurity measures for a two-class group.",
+      "description": "Entropy, Gini impurity, and classification error are plotted as the proportion of one class varies. Each measure is zero when the group contains only one class and is largest around an even class mixture, although their curve shapes differ."
+    },
+    {
+      "label": "Figure 7.3.1",
+      "page": 36,
+      "section": "7.3 Support Vector Machines",
+      "caption": "A linear SVM with its margin and support vectors; a kernel SVM with a nonlinear boundary.",
+      "description": "The left panel shows a linear SVM separating two classes with a dashed margin and circled support vectors. The right panel shows a kernel SVM producing a curved decision boundary for data that is not linearly separable."
+    },
+    {
+      "label": "Figure 8.1.1",
+      "page": 39,
+      "section": "8.1 Neural Networks",
+      "caption": "A fully connected network with three inputs, two hidden layers of four units, and one output.",
+      "description": "A feed-forward fully connected neural network. Three input nodes connect to a first hidden layer of four units, then a second hidden layer of four units, and finally one output node."
+    },
+    {
+      "label": "Figure 8.2.1",
+      "page": 39,
+      "section": "8.2 Activation Functions",
+      "caption": "Common activation functions.",
+      "description": "Plots compare the output curves of common neural-network activation functions across input values. The curves illustrate how activation choices change nonlinearity, saturation, and the treatment of negative and positive inputs."
+    },
+    {
+      "label": "Figure 9.1.1",
+      "page": 43,
+      "section": "9.1 Clustering",
+      "caption": "k-means with three clusters.",
+      "description": "k-means clustering of points into three groups. Crosses mark centroid positions after 1, 2, and 10 iterations, showing centroids moving toward the centres of their assigned clusters."
+    },
+    {
+      "label": "Figure 9.3.1",
+      "page": 45,
+      "section": "9.3 Principal Component Analysis",
+      "caption": "The two principal directions of correlated two-dimensional data and explained variance.",
+      "description": "The left panel shows correlated two-dimensional data with its first and second principal directions, including the direction of greatest variation. The right panel shows explained variance for principal components and helps decide how many components to keep."
+    }
+  ]
+}
