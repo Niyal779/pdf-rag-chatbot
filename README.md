@@ -69,6 +69,7 @@ The tests use Python's standard library and mock the model call. The curated ret
 - BM25 keeps retrieval local and dependency-light. It is lexical, so paraphrases can be missed.
 - Figure descriptions are hand-authored in `data/figure_descriptions.json`; the extraction pipeline does not automatically interpret diagrams.
 - The refusal gate is a lightweight topical overlap check, not a semantic entailment model. Review the evaluation limitations before treating answers as authoritative.
+- Temporary Gemini `429` and `503` responses are retried twice with a short backoff; persistent provider errors still appear in the chat.
 
 ## Project layout
 

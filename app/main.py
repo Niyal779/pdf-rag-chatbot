@@ -8,6 +8,7 @@ import math
 import operator
 import os
 import re
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -226,25 +227,36 @@ def _generate_answer(question: str, results: list[dict[str, Any]]) -> str:
         headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         method="POST",
     )
-    try:
-        with urlopen(request, timeout=45) as response:
-            body = json.loads(response.read().decode("utf-8"))
-    except HTTPError as exc:
-        # Do not echo provider response bodies, which may contain request metadata.
-        raise HTTPException(
-            status_code=502,
-            detail=f"LLM provider returned HTTP {exc.code}",
-        ) from exc
-    except (URLError, TimeoutError) as exc:
-        raise HTTPException(
-            status_code=502,
-            detail="Could not reach the LLM provider",
-        ) from exc
-    except (json.JSONDecodeError, UnicodeDecodeError, KeyError, IndexError, TypeError) as exc:
-        raise HTTPException(
-            status_code=502,
-            detail="LLM provider returned an invalid response",
-        ) from exc
+    body = None
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=45) as response:
+                body = json.loads(response.read().decode("utf-8"))
+            break
+        except HTTPError as exc:
+            if exc.code in (429, 503) and attempt < 2:
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                try:
+                    delay = max(0, min(float(retry_after), 5)) if retry_after else 2**attempt
+                except ValueError:
+                    delay = 2**attempt
+                time.sleep(delay)
+                continue
+            # Do not echo provider response bodies, which may contain request metadata.
+            raise HTTPException(
+                status_code=502,
+                detail=f"LLM provider returned HTTP {exc.code}",
+            ) from exc
+        except (URLError, TimeoutError) as exc:
+            raise HTTPException(
+                status_code=502,
+                detail="Could not reach the LLM provider",
+            ) from exc
+        except (json.JSONDecodeError, UnicodeDecodeError, KeyError, IndexError, TypeError) as exc:
+            raise HTTPException(
+                status_code=502,
+                detail="LLM provider returned an invalid response",
+            ) from exc
     try:
         answer = "\n".join(
             part["text"] for part in body["candidates"][0]["content"]["parts"] if "text" in part

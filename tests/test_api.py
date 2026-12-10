@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from io import BytesIO
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from fastapi import HTTPException
 
@@ -140,6 +141,27 @@ class AskEndpointTests(unittest.TestCase):
         body = json.loads(request.data)
         self.assertIn("systemInstruction", body)
         self.assertIn("[p. 25]", body["contents"][0]["parts"][0]["text"])
+
+    def test_gemini_retries_a_temporary_503(self):
+        temporary_error = HTTPError(
+            "https://example.invalid",
+            503,
+            "Unavailable",
+            {"Retry-After": "1"},
+            None,
+        )
+        success = BytesIO(json.dumps({
+            "candidates": [{"content": {"parts": [{"text": "Answer [p. 25]"}]}}]
+        }).encode("utf-8"))
+        settings = {"LLM_PROVIDER": "gemini", "LLM_API_KEY": "test-key"}
+        with patch.dict(os.environ, settings), \
+                patch.object(main, "urlopen", side_effect=[temporary_error, success]) as provider_call, \
+                patch.object(main.time, "sleep") as wait:
+            answer = main._generate_answer("question", [{"page": 25, "kind": "text", "content": "evidence"}])
+
+        self.assertIn("Answer", answer)
+        self.assertEqual(provider_call.call_count, 2)
+        wait.assert_called_once_with(1.0)
 
     def test_missing_gemini_key_returns_service_unavailable(self):
         with patch.dict(os.environ, {"LLM_PROVIDER": "gemini", "LLM_API_KEY": ""}):
