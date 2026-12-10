@@ -80,6 +80,10 @@ _NON_TOPICAL = set(
     provide find show please work works between difference""".split()
 )
 _ARITHMETIC_RE = re.compile(r"^(?:calculate|compute|what is)\s+(.+?)\s*[?!.]*$", re.I)
+_GREETING_RE = re.compile(
+    r"^(?:hi|hello|hey|good morning|good afternoon|good evening|thanks|thank you)[!,.\s]*$",
+    re.I,
+)
 _ARITHMETIC_WORDS = (
     (re.compile(r"\bdivided\s+by\b", re.I), "/"),
     (re.compile(r"\bmultiplied\s+by\b", re.I), "*"),
@@ -157,9 +161,9 @@ def _keep_valid_citations(answer: str, pages: set[int]) -> str:
 
 class AskRequest(BaseModel):
     question: str = Field(
-        min_length=3,
+        min_length=1,
         max_length=2000,
-        description="Question about the reference PDF or a basic arithmetic expression.",
+        description="Question about the reference PDF, a greeting, or a basic arithmetic expression.",
     )
     top_k: int = Field(default=5, ge=1, le=10, description="Maximum number of evidence chunks.")
 
@@ -254,6 +258,14 @@ def _generate_answer(question: str, results: list[dict[str, Any]]) -> str:
 
 @app.post("/ask", response_model=AskResponse)
 def ask(request: AskRequest) -> AskResponse:
+    if _GREETING_RE.fullmatch(request.question.strip()):
+        return AskResponse(
+            answer=(
+                "Hi! Ask me something about Machine Learning Essentials, "
+                "or give me a basic arithmetic expression to calculate."
+            ),
+            sources=[],
+        )
     arithmetic = _arithmetic_answer(request.question)
     if arithmetic is not None:
         return AskResponse(answer=arithmetic, sources=[])

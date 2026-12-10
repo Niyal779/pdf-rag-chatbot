@@ -76,6 +76,12 @@ class AskEndpointTests(unittest.TestCase):
                 self.assertEqual(response.answer, expected)
                 self.assertEqual(response.sources, [])
 
+    def test_greeting_gets_a_friendly_reply_without_index(self):
+        response = main.ask(main.AskRequest(question="hi"))
+
+        self.assertIn("Machine Learning Essentials", response.answer)
+        self.assertEqual(response.sources, [])
+
     def test_arithmetic_rejects_unsafe_or_invalid_expressions(self):
         self.assertIsNone(main._arithmetic_answer("calculate 1 divided by 0"))
         self.assertIsNone(main._arithmetic_answer("calculate __import__('os')"))
@@ -105,7 +111,7 @@ class AskEndpointTests(unittest.TestCase):
         from pydantic import ValidationError
 
         with self.assertRaises(ValidationError):
-            main.AskRequest(question="ok")
+            main.AskRequest(question="")
         with self.assertRaises(ValidationError):
             main.AskRequest(question="valid question", top_k=11)
 

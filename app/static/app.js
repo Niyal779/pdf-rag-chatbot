@@ -96,7 +96,19 @@ function addTypingIndicator() {
 }
 
 function friendlyError(status, detail) {
-  const message = String(detail || "");
+  let message = "";
+  if (typeof detail === "string") {
+    message = detail;
+  } else if (Array.isArray(detail)) {
+    message = detail.map((item) => item?.msg).filter(Boolean).join(" ");
+  } else if (detail && typeof detail === "object") {
+    message = detail.msg || detail.message || "";
+  }
+  if (status === 422 && message) {
+    return message.toLowerCase().includes("at least 1 character")
+      ? "Type a message before sending."
+      : "Please check the question and try again.";
+  }
   if (message.includes("LLM_API_KEY")) {
     return "The Gemini API key is missing. Add it to .env and restart the server.";
   }
