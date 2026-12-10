@@ -1,33 +1,25 @@
-# Extraction verification report
+# Extraction report
 
-The extraction command was run against `Machine_Learning_Essentials.pdf` using
-the Python 3.12 environment.
+The locally generated manifest and committed figure descriptions were inspected against the 48-page reference PDF.
 
-## Verified results
+## Counts
 
 | Check | Result |
 | --- | ---: |
-| PDF pages | 48 |
-| Manifest pages | 48 |
-| Extracted text | 82,465 characters |
-| Pages with text | 48/48 |
+| PDF and manifest pages | 48 |
+| Extracted text characters | 82,465 |
+| Pages with extracted text | 48/48 |
 | Detected tables | 23 |
 | Pages containing tables | 21 |
-| Rendered page previews | 48/48 |
+| Page preview references | 48/48 |
 | Figure descriptions | 18 |
 
-## Visual checks
+## Visual spot-checks
 
-- PDF page 33 contains Figure 7.1.1, the loan approval decision tree.
-- PDF page 47 contains Table A.1.1, the algorithm selection guide.
+- Page 33 includes Figure 7.1.1, the loan approval decision tree. Its description records the root split and both approval/rejection paths.
+- Page 47 includes Table A.1.1, the algorithm selection guide.
+- Figure descriptions are attached to their matching page entries and become searchable chunks during index building.
 
-Both pages were rendered successfully as PNG previews. The next extraction
-step is to use the committed figure descriptions during chunking and retrieval
-so figure-only facts can be retrieved by the chatbot.
+## Implementation note
 
-## Compatibility note
-
-The first implementation used PyMuPDF, but its native DLL was blocked by the
-Windows Application Control policy on the development machine. The renderer
-now uses `pypdfium2`, while `pdfplumber` handles text and table extraction.
-The extraction command completed successfully with this combination.
+The first renderer used PyMuPDF, but its native DLL was blocked by Windows Application Control on the development machine. The current pipeline uses pypdfium2 for rendering and pdfplumber for text and table extraction. The `data/processed/` preview images and manifest are generated locally and ignored by Git.

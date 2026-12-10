@@ -9,11 +9,14 @@ from pathlib import Path
 from typing import Any
 
 from app.build_index import search
-from app.main import _has_topical_evidence
+from app.main import _relevant_results
 
 RETRIEVAL_CASES = [
     {"question": "How does cross-validation work?", "expected_pages": [25]},
-    {"question": "What is the difference between regression and classification?", "expected_pages": [16, 21]},
+    {
+        "question": "What is the difference between regression and classification?",
+        "expected_pages": [16, 21],
+    },
     {"question": "How does gradient descent work?", "expected_pages": [13]},
     {"question": "What is overfitting?", "expected_pages": [17]},
     {"question": "How does a decision tree split examples?", "expected_pages": [33]},
@@ -36,7 +39,7 @@ def evaluate(index: dict[str, Any], limit: int = 5) -> dict[str, Any]:
     refusal_rows = []
     for question in UNSUPPORTED_CASES:
         results = search(index, question, limit)
-        should_refuse = not results or not _has_topical_evidence(question, results)
+        should_refuse = not _relevant_results(question, results)
         refusal_rows.append({"question": question, "refused": should_refuse})
 
     return {
@@ -51,7 +54,10 @@ def evaluate(index: dict[str, Any], limit: int = 5) -> dict[str, Any]:
 def render_report(results: dict[str, Any], limit: int) -> str:
     total = len(results["retrieval"])
     refusal_total = len(results["refusals"])
-    all_passed = results["retrieval_passed"] == total and results["refusals_passed"] == refusal_total
+    all_passed = (
+        results["retrieval_passed"] == total
+        and results["refusals_passed"] == refusal_total
+    )
     lines = [
         "# Retrieval evaluation report",
         "",
@@ -72,9 +78,16 @@ def render_report(results: dict[str, Any], limit: int) -> str:
     for row in results["retrieval"]:
         lines.append(
             f"| {row['question']} | {', '.join(map(str, row['expected_pages']))} "
-            f"| {', '.join(map(str, row['retrieved_pages'])) or 'none'} | {'PASS' if row['passed'] else 'MISS'} |"
+            f"| {', '.join(map(str, row['retrieved_pages'])) or 'none'} "
+            f"| {'PASS' if row['passed'] else 'MISS'} |"
         )
-    lines.extend(["", "## Refusal checks", "", "| Unsupported question | Refused |", "| --- | --- |"])
+    lines.extend([
+        "",
+        "## Refusal checks",
+        "",
+        "| Unsupported question | Refused |",
+        "| --- | --- |",
+    ])
     for row in results["refusals"]:
         lines.append(f"| {row['question']} | {'PASS' if row['refused'] else 'FAIL'} |")
     lines.extend([
@@ -97,13 +110,18 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=Path("docs/evaluation-report.md"))
     parser.add_argument("--limit", type=int, default=5)
     args = parser.parse_args()
+    if args.limit < 1:
+        parser.error("--limit must be at least 1")
     index = json.loads(args.index.read_text(encoding="utf-8"))
     results = evaluate(index, args.limit)
     report = render_report(results, args.limit)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(report, encoding="utf-8")
     print(report)
-    all_passed = results["retrieval_passed"] == len(results["retrieval"]) and results["refusals_passed"] == len(results["refusals"])
+    all_passed = (
+        results["retrieval_passed"] == len(results["retrieval"])
+        and results["refusals_passed"] == len(results["refusals"])
+    )
     return 0 if all_passed else 1
 
 
