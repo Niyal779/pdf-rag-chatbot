@@ -4,17 +4,15 @@ An evidence-based PDF chatbot for the NidusLab AI Software Engineer Intern task.
 
 ## Current status
 
-This repository currently contains the project foundation. The reference book
-(`Machine_Learning_Essentials.pdf`) must be added locally before the extraction
-pipeline can be built.
+The reference book is available at the repository root for local processing.
+Generated page renders and indexes stay under the ignored `data/` directory.
 
 ## Planned milestones
 
-1. Extract and inspect the reference PDF.
-2. Preserve tables, figures, formulas, and page metadata.
-3. Build searchable chunks and a vector index.
-4. Add the FastAPI `/ask` endpoint with source citations.
-5. Add calculation handling, refusal behavior, tests, and reports.
+1. Extract PDF text, tables, page images, and figure descriptions. (Complete)
+2. Build searchable chunks with page metadata and a local BM25 index. (Complete)
+3. Add the FastAPI `/ask` endpoint with source citations.
+4. Add calculation handling, refusal behavior, tests, and reports.
 
 ## Project layout
 
@@ -29,3 +27,17 @@ tests/     Automated and evaluation tests
 
 Do not commit API keys or the reference PDF unless the company explicitly asks
 for them. Use `.env.example` as the configuration template.
+
+## Build and search the local index
+
+Install dependencies, then run:
+
+```powershell
+python -m app.extract_pdf Machine_Learning_Essentials.pdf
+python -m app.build_index build
+python -m app.build_index search "how does cross-validation work"
+```
+
+The index includes text, extracted tables, and figure descriptions. Search
+results include the source PDF page number for citation. This initial retriever
+uses BM25 lexical ranking and requires no embedding service.
