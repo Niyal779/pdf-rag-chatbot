@@ -33,7 +33,8 @@ def _split_text(text: str, max_chars: int, overlap: int) -> list[str]:
             sentence = sentence[max_chars:]
         if current and len(current) + len(sentence) + 1 > max_chars:
             chunks.append(current)
-            tail = current[-overlap:] if overlap else ""
+            room_for_overlap = max(0, max_chars - len(sentence) - 1)
+            tail = current[-min(overlap, room_for_overlap):] if overlap and room_for_overlap else ""
             current = f"{tail} {sentence}".strip()
         else:
             current = f"{current} {sentence}".strip()

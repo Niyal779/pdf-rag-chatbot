@@ -13,7 +13,7 @@ Generated page renders and indexes stay under the ignored `data/` directory.
 2. Build searchable chunks with page metadata and a local BM25 index. (Complete)
 3. Add the FastAPI `/ask` endpoint with source citations. (Complete)
 4. Add calculation handling and evidence-based refusal behavior. (Complete)
-5. Add automated tests and evaluation reports.
+5. Add automated tests and evaluation reports. (Complete)
 
 ## Project layout
 
@@ -59,3 +59,17 @@ returns a clear not-ready response if the index or LLM key is unavailable.
 Questions with no matching topic evidence are refused. Plain arithmetic such as
 `calculate 12 times 15` is evaluated locally; questions that require a formula
 from the book use retrieved excerpts and retain their page citations.
+
+## Run checks and retrieval evaluation
+
+Run the standard-library test suite and the curated top-five retrieval check:
+
+```powershell
+python -m unittest discover -s tests -v
+python -m app.evaluate_retrieval
+```
+
+The evaluation writes `docs/evaluation-report.md`. It checks six supported
+questions against expected PDF pages and two unrelated questions against the
+refusal gate. It does not measure Gemini answer quality; see the report for
+scope and limitations.
