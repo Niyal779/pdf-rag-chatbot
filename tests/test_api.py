@@ -94,6 +94,13 @@ class AskEndpointTests(unittest.TestCase):
         self.assertEqual(response["status"], "ok")
         self.assertEqual(response["index_chunks"], 2)
 
+    def test_home_page_is_available(self):
+        response = main.home()
+
+        self.assertTrue(os.path.isfile(response.path))
+        with open(response.path, encoding="utf-8") as page:
+            self.assertIn("ML Study Companion", page.read())
+
     def test_request_limits_are_validated(self):
         from pydantic import ValidationError
 

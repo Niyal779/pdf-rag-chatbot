@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta name="description" content="Ask questions about Machine Learning Essentials and get answers grounded in page citations." />
+    <title>ML Study Companion</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Reference book information">
+        <a class="brand" href="/" aria-label="ML Study Companion home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Study Companion</span>
+        </a>
+
+        <div class="sidebar-content">
+          <p class="eyebrow">YOUR REFERENCE</p>
+          <div class="book-card">
+            <div class="book-cover" aria-hidden="true">
+              <span class="cover-top">THE FIELD GUIDE</span>
+              <span class="cover-title">Machine<br />Learning</span>
+              <span class="cover-lines"></span>
+              <span class="cover-bottom">THEORY · PRACTICE</span>
+            </div>
+            <div class="book-meta">
+              <strong>Machine Learning Essentials</strong>
+              <span>48 pages · 9 chapters</span>
+            </div>
+          </div>
+
+          <div class="index-status" id="index-status" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="index-status-text">Checking your library…</span>
+          </div>
+
+          <div class="sidebar-note">
+            <span class="note-icon" aria-hidden="true">✳</span>
+            <p>Answers are grounded in the book. Check the page sources to read more.</p>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="privacy-icon" aria-hidden="true">⌑</span>
+          Your questions stay in this session
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">M</span>
+            <span>Study Companion</span>
+          </div>
+          <div class="topbar-spacer"></div>
+          <a class="docs-link" href="/docs" target="_blank" rel="noreferrer" title="Open API documentation">
+            <span aria-hidden="true">⌘</span> API docs
+          </a>
+          <button class="icon-button" id="clear-chat" type="button" aria-label="Clear conversation" title="Clear conversation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
+          </button>
+        </header>
+
+        <section class="conversation" id="conversation" aria-label="Chat conversation" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="welcome-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M9 10.5c5.3-2 10.3-1.7 15 1v27c-4.7-2.7-9.7-3-15-1v-27Zm30 0c-5.3-2-10.3-1.7-15 1v27c4.7-2.7 9.7-3 15-1v-27Z"/><path d="M14 17c2-.5 4-.4 6 .3M14 22c2-.5 4-.4 6 .3m14-5.3c-2-.5-4-.4-6 .3m6 4.7c-2-.5-4-.4-6 .3"/></svg>
+            </div>
+            <p class="eyebrow">A STUDY PARTNER FOR YOUR BOOK</p>
+            <h1>Make the ideas<br /><span>make sense.</span></h1>
+            <p class="welcome-copy">Ask about a concept, compare two methods, or work through an example. Every answer points back to a page.</p>
+
+            <div class="suggestions" aria-label="Suggested questions">
+              <button class="suggestion" type="button" data-question="How does five-fold cross-validation work?">
+                <span class="suggestion-icon violet" aria-hidden="true">↻</span>
+                <span><strong>Understand a concept</strong><small>How does cross-validation work?</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-question="What is the difference between regression and classification?">
+                <span class="suggestion-icon blue" aria-hidden="true">⇄</span>
+                <span><strong>Compare methods</strong><small>Regression vs. classification</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-question="How does a decision tree make a prediction?">
+                <span class="suggestion-icon amber" aria-hidden="true">⑂</span>
+                <span><strong>Explore an example</strong><small>How does a decision tree decide?</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="messages" id="messages"></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <form class="composer" id="ask-form">
+            <label class="sr-only" for="question-input">Ask a question about the book</label>
+            <textarea id="question-input" name="question" rows="1" maxlength="2000" placeholder="Ask anything about the book…" required></textarea>
+            <div class="composer-bottom">
+              <span class="composer-hint"><kbd>Enter</kbd> to send <span class="hint-divider">·</span> <kbd>Shift + Enter</kbd> for a new line</span>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send question">
+                <span>Ask</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" /></svg>
+              </button>
+            </div>
+          </form>
+          <p class="disclaimer">Answers can make mistakes. Use the page citations to verify important details.</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

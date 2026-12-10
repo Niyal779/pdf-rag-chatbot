@@ -4,7 +4,7 @@
 
 1. Explain the problem: answer questions from one reference PDF and show where each answer came from.
 2. Run `python -m app.build_index search "how does cross-validation work"` to show local retrieval and page metadata without an LLM call.
-3. Start the API with `python -m uvicorn app.main:app --reload`, open `http://127.0.0.1:8000/docs`, and submit a question to `POST /ask`.
+3. Start the app with `python -m uvicorn app.main:app --reload`, open `http://127.0.0.1:8000`, and ask a suggested question in the chat interface. `/docs` remains available to show the API contract.
 4. Point out the answer, page sources, and refusal for an unrelated question. Try `calculate 12 times 15` to show local arithmetic does not need the provider.
 5. Run `python -m unittest discover -s tests -v` and `python -m app.evaluate_retrieval` to show the automated checks and their limits.
 

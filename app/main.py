@@ -16,6 +16,8 @@ from urllib.request import Request, urlopen
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app.build_index import search, tokenize
@@ -62,6 +64,13 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+STATIC_DIR = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def home() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
 
 _NON_TOPICAL = set(
     """a an the and or but if then than of to in on at by for from with about as is are was were

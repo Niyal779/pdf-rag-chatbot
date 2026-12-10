@@ -22,7 +22,7 @@ python -m app.build_index build
 python -m uvicorn app.main:app --reload
 ```
 
-The API starts at `http://127.0.0.1:8000`. Open `/docs` for the interactive API page. The first extraction renders all PDF pages and may take a little time; generated files stay in the ignored `data/processed/` and `data/index/` folders.
+The chat app starts at `http://127.0.0.1:8000`; open that address to ask questions. The interactive API page remains available at `/docs`. The first extraction renders all PDF pages and may take a little time; generated files stay in the ignored `data/processed/` and `data/index/` folders.
 
 ## Ask a question
 
@@ -73,7 +73,7 @@ The tests use Python's standard library and mock the model call. The curated ret
 ## Project layout
 
 ```text
-app/       PDF extraction, BM25 index, API, and evaluation runner
+app/       PDF extraction, BM25 index, API, chat interface, and evaluation runner
 data/      Figure descriptions plus ignored generated files
 docs/      Extraction notes, evaluation report, interview walkthrough
 tests/     Unit tests for retrieval and API behavior
