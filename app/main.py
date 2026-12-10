@@ -85,6 +85,10 @@ _GREETING_RE = re.compile(
     r"^(?:hi|hello|hey|good morning|good afternoon|good evening|thanks|thank you)[!,.\s]*$",
     re.I,
 )
+_PERSONAL_INFO_RE = re.compile(
+    r"\b(?:do you know me|who am i|what is my name|what's my name)\b",
+    re.I,
+)
 _ARITHMETIC_WORDS = (
     (re.compile(r"\bdivided\s+by\b", re.I), "/"),
     (re.compile(r"\bmultiplied\s+by\b", re.I), "*"),
@@ -278,6 +282,15 @@ def ask(request: AskRequest) -> AskResponse:
             ),
             sources=[],
         )
+    if _PERSONAL_INFO_RE.search(request.question):
+        return AskResponse(
+            answer=(
+                "I don't know personal details about you. I can answer questions "
+                "from Machine Learning Essentials—try asking about a concept, "
+                "algorithm, or example."
+            ),
+            sources=[],
+        )
     arithmetic = _arithmetic_answer(request.question)
     if arithmetic is not None:
         return AskResponse(answer=arithmetic, sources=[])
@@ -293,8 +306,8 @@ def ask(request: AskRequest) -> AskResponse:
     if not results:
         return AskResponse(
             answer=(
-                "I could not find relevant information about this question "
-                "in the reference book."
+                "This question isn't covered in Machine Learning Essentials. "
+                "I can help with concepts, algorithms, and examples from the book."
             ),
             sources=[],
         )

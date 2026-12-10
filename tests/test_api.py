@@ -63,7 +63,7 @@ class AskEndpointTests(unittest.TestCase):
             response = main.ask(main.AskRequest(question="What is the capital of France?"))
 
         self.assertEqual(response.sources, [])
-        self.assertIn("could not find relevant information", response.answer)
+        self.assertIn("isn't covered in Machine Learning Essentials", response.answer)
 
     def test_plain_arithmetic_is_calculated_locally_without_index(self):
         cases = [
@@ -81,6 +81,12 @@ class AskEndpointTests(unittest.TestCase):
         response = main.ask(main.AskRequest(question="hi"))
 
         self.assertIn("Machine Learning Essentials", response.answer)
+        self.assertEqual(response.sources, [])
+
+    def test_personal_question_gets_a_clear_privacy_boundary(self):
+        response = main.ask(main.AskRequest(question="Do you know me?"))
+
+        self.assertIn("don't know personal details", response.answer)
         self.assertEqual(response.sources, [])
 
     def test_arithmetic_rejects_unsafe_or_invalid_expressions(self):
