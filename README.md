@@ -11,8 +11,8 @@ Generated page renders and indexes stay under the ignored `data/` directory.
 
 1. Extract PDF text, tables, page images, and figure descriptions. (Complete)
 2. Build searchable chunks with page metadata and a local BM25 index. (Complete)
-3. Add the FastAPI `/ask` endpoint with source citations.
-4. Add calculation handling, refusal behavior, tests, and reports.
+3. Add the FastAPI `/ask` endpoint with source citations. (Complete)
+4. Add calculation handling, stronger refusal behavior, tests, and reports.
 
 ## Project layout
 
@@ -41,3 +41,17 @@ python -m app.build_index search "how does cross-validation work"
 The index includes text, extracted tables, and figure descriptions. Search
 results include the source PDF page number for citation. This initial retriever
 uses BM25 lexical ranking and requires no embedding service.
+
+## Run the API
+
+Create `.env` from `.env.example`, add a Gemini API key, and build the index as
+shown above. Then start the server:
+
+```powershell
+python -m uvicorn app.main:app --reload
+```
+
+Open `http://127.0.0.1:8000/docs` to try `POST /ask`. The request body is
+`{"question":"How does five-fold cross-validation work?","top_k":5}`.
+Responses include an answer and source entries with PDF page numbers. The API
+returns a clear not-ready response if the index or LLM key is unavailable.
