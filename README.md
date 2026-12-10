@@ -12,7 +12,8 @@ Generated page renders and indexes stay under the ignored `data/` directory.
 1. Extract PDF text, tables, page images, and figure descriptions. (Complete)
 2. Build searchable chunks with page metadata and a local BM25 index. (Complete)
 3. Add the FastAPI `/ask` endpoint with source citations. (Complete)
-4. Add calculation handling, stronger refusal behavior, tests, and reports.
+4. Add calculation handling and evidence-based refusal behavior. (Complete)
+5. Add automated tests and evaluation reports.
 
 ## Project layout
 
@@ -55,3 +56,6 @@ Open `http://127.0.0.1:8000/docs` to try `POST /ask`. The request body is
 `{"question":"How does five-fold cross-validation work?","top_k":5}`.
 Responses include an answer and source entries with PDF page numbers. The API
 returns a clear not-ready response if the index or LLM key is unavailable.
+Questions with no matching topic evidence are refused. Plain arithmetic such as
+`calculate 12 times 15` is evaluated locally; questions that require a formula
+from the book use retrieved excerpts and retain their page citations.
